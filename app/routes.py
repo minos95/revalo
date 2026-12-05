@@ -14,7 +14,6 @@ from app.offers.models import Offer
 
 @app.route("/")
 def home():
-
     recent_listings=Item.query.filter_by(is_featured=True).order_by(desc(Item.created_at)).limit(4).all()
     categories=Category.query.all()
     featured_companies=Company.query.order_by(desc(Company.rating_avg)).limit(5).all()

@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import desc
 
 from app.listings.models import Item as Listing
+from app.services.payment_service import create_invoice
 from app.subscription import bp
 from app.subscription.forms import UpgradeForm, PaymentMethodForm, CancelForm
 from app.subscription.services import SubscriptionService
@@ -98,6 +99,7 @@ def upgrade():
                 payment_method=payment_method,
                 status='pending'
             )
+            create_invoice()
             payment.generate_invoice_number()
             db.session.add(payment)
             
