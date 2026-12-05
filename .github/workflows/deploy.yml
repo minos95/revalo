@@ -1,4 +1,4 @@
-name: Deploy to Azure VM
+name: Deploy to AWS VM
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no $SSH_USER@$VM_IP "echo '✅ SSH connection successful'"
           
           echo "📁 Creating directory with sudo..."
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no $SSH_USER@$VM_IP "sudo mkdir -p /home/$SSH_USER/ecowaste && sudo chown $SSH_USER:$SSH_USER /home/$SSH_USER/ecowaste"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no $SSH_USER@$VM_IP " mkdir -p /home/$SSH_USER/ecowaste && sudo chown $SSH_USER:$SSH_USER /home/$SSH_USER/ecowaste"
           
           echo "📤 Copying application files..."
           # Copy each directory individually
