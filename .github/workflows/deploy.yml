@@ -50,7 +50,7 @@ jobs:
             # Check if files were copied
             echo "📁 Files on VM:"
             ls -la
-            
+            rm -rf /home/$USER/ecowaste/venv
             # Create virtual environment
             if [ ! -d "venv" ]; then
               echo "📦 Creating virtual environment..."
