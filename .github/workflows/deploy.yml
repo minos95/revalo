@@ -19,7 +19,7 @@ jobs:
           SSH_USER: ${{ secrets.AZURE_SSH_USER }}
           VM_IP: ${{ secrets.AZURE_VM_IP }}
         run: |
-          set -e  # Exit on error
+          set -e  # Exit on errors
           
           echo "🔑 Setting up SSH..."
           mkdir -p ~/.ssh
